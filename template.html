@@ -121,7 +121,23 @@ section{padding:88px 0}
 .faq-rich .faq-badge b{color:var(--acc)}
 .faq-rich .faq-where{display:flex;gap:8px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:12px;background:#fff;border:1px dashed var(--pri);color:var(--sub)}
 .faq-where svg{flex:none;width:20px;height:20px;color:var(--pri);margin-top:2px}
-@media (max-width:720px){.faq-feats{grid-template-columns:repeat(2,1fr)}}
+.faq-cta{display:flex;flex-wrap:wrap;gap:8px}
+.faq-promise{margin:0 0 16px;padding:18px 20px;border-left:5px solid var(--acc);border-radius:0 14px 14px 0;background:#fffaf0}
+.faq-promise>b{display:block;color:var(--navy);font-size:1.05em;margin-bottom:6px}
+.faq-promise p{margin:0 0 10px;color:var(--ink);line-height:1.7}
+.faq-promise .faq-promise-big{margin:0;font-size:1.15em;font-weight:800;color:var(--navy);line-height:1.6}
+.faq-schools{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.faq-schools a{padding:12px 14px;border-radius:12px;background:#fff;border:1px dashed var(--pri);color:var(--pri-d);font-weight:700;text-decoration:none}
+.faq-schools a:hover{background:var(--pri-soft)}
+.faq-prices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 6px}
+.faq-prices div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.faq-prices div.hot{background:var(--navy);border-color:var(--navy);color:#fff}
+.faq-prices span{display:block;font-weight:700;color:var(--sub)}
+.faq-prices .hot span{color:#cbd5e1}
+.faq-prices b{display:block;font-size:2em;color:var(--pri-d);line-height:1.2}
+.faq-prices .hot b{color:var(--acc)}
+.faq-prices em{font-style:normal;font-size:.5em;margin-left:2px}
+@media (max-width:720px){.faq-feats,.faq-schools{grid-template-columns:repeat(2,1fr)}}
 .final{padding:0 0 96px}
 .final .wrap>div{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:28px;padding:56px 24px;text-align:center;box-shadow:var(--sh-lg)}
 .final h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 10px;letter-spacing:-.035em}

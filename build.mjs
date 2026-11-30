@@ -202,7 +202,7 @@ const hero = (h1, desc, top = '<span class="tag">전남 무안 · 남악 · 오�
 const crumb = (items) => `<nav class="crumbs" aria-label="현재 위치">${items.map(([t, h]) => (h ? `<a href="${h}">${t}</a>` : t)).join(' › ')}</nav>`;
 const sec = (cls, h2, lead, body, id = '') => `<section class="doc ${cls}"${id ? ` id="${id}"` : ''}><div class="wrap"><h2>${h2}</h2>${lead ? `<p class="lead">${lead}</p>` : ''}${body}</div></section>`;
 const final = (t = '30분 무료수업 받아보세요') => `<section class="final"><div class="wrap"><div><h2>${t}</h2><p>과목과 연락처만 남기시면 바로 연락드립니다</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button> <a class="btn btn-ghost" href="tel:01022244713"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>010-2224-4713</a></div></div></section>`;
-const faqHtml = (faq) => `<div class="faq" style="max-width:none">${faq.map(([q, a, rich]) => (rich ? `<details class="faq-hl" open><summary>${q}</summary>${rich}</details>` : `<details><summary>${q}</summary><p>${a}</p></details>`)).join('')}</div>`;
+const faqHtml = (faq) => `<div class="faq" style="max-width:none">${faq.map(([q, a, rich], i) => (rich ? `<details class="faq-hl"${i ? '' : ' open'}><summary>${q}</summary>${rich}</details>` : `<details><summary>${q}</summary><p>${a}</p></details>`)).join('')}</div>`;
 const subjLinks = (list, pre = '무안 ') => `<div class="subj-links">${list.map((s) => `<a href="${s.slug}/">${pre}${s.n}과외</a>`).join('')}</div>`;
 const schoolLinks = (list) => KIND_ORDER.map((k) => list.filter((s) => s.kind === k)).filter((g) => g.length).map((g) =>
   `<div class="group"><h3>${g[0].kind}</h3><div class="chips-list links">${g.map((s) => `<a href="school/${s.name}/">${s.short}</a>`).join('')}</div></div>`).join('');
@@ -230,9 +230,36 @@ const MAIN_FAQ = [
 </ul>
 <p class="faq-badge">대면 수업 <b>그 이상</b>의 관리</p>
 <p class="faq-where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>무안읍 · 남악신도시 · 오룡지구</b> 등 무안군 어디서든, 집에서 바로 수업 받을 수 있습니다.</span></p></div>`],
-  ['30분 무료수업은 어떻게 신청하나요?', '상담 신청에 과목과 연락처를 남기시거나 010-2224-4713으로 전화하시면 30분 무료수업 일정을 잡아드립니다.'],
-  ['남악고·무안고·남악중·오룡중 내신 대비도 되나요?', '학교별 시험 범위와 교과서에 맞춰 내신 대비 수업을 진행합니다. 학교 페이지에서 급식표·학사일정도 확인할 수 있습니다.'],
-  ['과외비는 얼마인가요?', '중학생은 월 26만 원부터, 고등학생은 월 30만 원부터입니다. 정확한 금액은 학년·과목·주 수업 횟수에 따라 달라 상담 때 안내해 드립니다. 상담과 선생님 매칭은 무료입니다.']
+  ['30분 무료수업은 어떻게 신청하나요?', '상담 신청에 과목과 연락처를 남기시거나 010-2224-4713으로 전화하시면 30분 무료수업 일정을 잡아드립니다. 30분 무료수업은 아이의 학습 상황과 진도를 파악하고 눈높이를 알아가는 시간입니다. 무료라고 대충 하지 않고, 정규 수업과 똑같이 진심을 다해 수업합니다.',
+    `<div class="faq-rich"><p class="faq-lead">과목과 연락처만 남기시면 끝! <mark>30분 무료수업</mark>으로 선생님과 먼저 수업해 보고 결정하세요.</p>
+<ul class="faq-feats">
+<li><i aria-hidden="true">📩</i><b>1. 상담 신청</b><span>과목·연락처만 남기기</span></li>
+<li><i aria-hidden="true">📞</i><b>2. 연락 드림</b><span>원하는 시간 확인</span></li>
+<li><i aria-hidden="true">📅</i><b>3. 일정 확정</b><span>맞는 선생님과 시간 잡기</span></li>
+<li><i aria-hidden="true">🎁</i><b>4. 30분 무료수업</b><span>부담 없이 체험</span></li>
+</ul>
+<blockquote class="faq-promise"><b>30분 무료수업, 이런 시간입니다</b>
+<p>🔍 아이의 <b>현재 학습 상황과 진도</b>를 꼼꼼히 파악하고,<br>👀 아이에게 맞는 <b>눈높이</b>를 알아가는 첫 단계입니다.</p>
+<p class="faq-promise-big">“무료라고 대충 하지 않습니다.<br><mark>정규 수업과 똑같이, 진심을 다합니다.</mark>”</p></blockquote>
+<p class="faq-badge">신청비·체험비 <b>0원</b></p>
+<div class="faq-cta"><button class="btn btn-pri" type="button" data-open>무료수업 신청하기</button><a class="btn btn-ghost" href="tel:01022244713">☎ 010-2224-4713</a></div></div>`],
+  ['남악고·무안고·남악중·오룡중 내신 대비도 되나요?', '학교별 시험 범위와 교과서에 맞춰 내신 대비 수업을 진행합니다. 학교 페이지에서 급식표·학사일정도 확인할 수 있습니다.',
+    `<div class="faq-rich"><p class="faq-lead">네! <b>우리 학교 시험 범위·교과서</b>에 딱 맞춘 <mark>학교별 내신 대비</mark>를 합니다.</p>
+<ul class="faq-feats">
+<li><i aria-hidden="true">🏫</i><b>학교별 시험 범위</b><span>학교마다 다른 범위에 맞춤</span></li>
+<li><i aria-hidden="true">📚</i><b>교과서·부교재</b><span>우리 학교 교재로 수업</span></li>
+<li><i aria-hidden="true">🗂️</i><b>기출 유형 분석</b><span>학교 출제 스타일 대비</span></li>
+<li><i aria-hidden="true">✍️</i><b>서술형 첨삭</b><span>감점 없는 답안 쓰기</span></li>
+</ul>
+<p class="faq-badge">5등급 내신, <b>학교별 맞춤</b>이 답</p>
+<div class="faq-schools">${['남악고등학교', '무안고등학교', '남악중학교', '오룡중학교'].map((n) => `<a href="school/${n}/">${n.replace('등학교', '').replace('학교', '')} 급식·학사일정 →</a>`).join('')}</div></div>`],
+  ['과외비는 얼마인가요?', '중학생은 월 26만 원부터, 고등학생은 월 30만 원부터입니다. 정확한 금액은 학년·과목·주 수업 횟수에 따라 달라 상담 때 안내해 드립니다. 상담과 선생님 매칭은 무료입니다.',
+    `<div class="faq-rich"><div class="faq-prices">
+<div><span>중학생</span><b>월 26<em>만 원~</em></b></div>
+<div class="hot"><span>고등학생</span><b>월 30<em>만 원~</em></b></div>
+</div>
+<p class="faq-lead">정확한 금액은 <b>학년·과목·주 수업 횟수</b>에 따라 달라 상담 때 안내해 드립니다.</p>
+<p class="faq-badge">상담 <b>무료</b> · 선생님 매칭 <b>무료</b></p></div>`]
 ];
 
 // ───── 메인 ─────
