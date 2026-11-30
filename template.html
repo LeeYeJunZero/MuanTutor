@@ -192,6 +192,10 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri);box-sh
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
 .box h3{margin:0 0 10px;font-size:17px;letter-spacing:-.02em}.box p,.box li{color:var(--sub);font-size:15px}.box p{margin:0}.box ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.box.tip{display:flex;flex-direction:column}.box.tip p{line-height:1.65}
+.box.tip .ex{margin-top:auto;padding:12px 14px;border-radius:12px;background:var(--pri-soft);color:var(--ink);font-size:14px}
+.box.tip p+.ex{margin-top:14px}.box.tip .ex b{display:block;color:var(--pri-d);font-size:13px;margin-bottom:2px}
+.steps span{display:block;line-height:1.6}
 .box .k{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;border-radius:6px;padding:3px 9px;margin-bottom:12px}
 .info{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:15px;box-shadow:var(--sh)}
 .info th,.info td{padding:14px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -439,7 +443,7 @@ body.lock .teacher-match{visibility:hidden}
 
 <script>
 (() => {
-  // shortcut: 상담 접수·텔레그램 알림은 기존 Worker 를 같이 씀 (Worker ALLOWED_ORIGINS 에 leeyejunzero.github.io 있음), 전용 도메인을 붙이면 거기에도 추가
+  // shortcut: 상담 접수·텔레그램 알림은 기존 Worker 를 같이 씀 (Worker ALLOWED_ORIGINS 에 muantutor.kr 추가됨)
   const API = 'https://firstteacher-api.firstteacher-api.workers.dev';
   const SUBJECTS = [
     ['📖', '국어'], ['🔤', '영어'], ['📐', '수학'], ['🔬', '과학'], ['🗺️', '사회'], ['🏛️', '한국사'],

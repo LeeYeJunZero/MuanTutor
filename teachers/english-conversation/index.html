@@ -10,14 +10,14 @@
 <meta name="theme-color" content="#0b1d45">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="canonical" href="https://leeyejunzero.github.io/MuanTutor/teachers/english-conversation/">
+<link rel="canonical" href="https://muantutor.kr/teachers/english-conversation/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="무안 화상과외">
 <meta property="og:title" content="무안 영어회화과외 선생님 소개 · 매칭 상담">
 <meta property="og:description" content="선생님 500명 이상, 30분 무료수업. 무안·남악·오룡 1:1 화상과외 ☎ 010-2224-4713">
-<meta property="og:url" content="https://leeyejunzero.github.io/MuanTutor/teachers/english-conversation/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","name":"무안 화상과외","url":"https://leeyejunzero.github.io/MuanTutor/","telephone":"+82-10-2224-4713","description":"전남 무안군 1:1 화상과외 전문. 선생님 500명 이상, 30분 무료수업.","address":{"@type":"PostalAddress","addressRegion":"전라남도","addressLocality":"무안군","addressCountry":"KR"},"areaServed":["무안군","무안읍","일로읍","오룡지구","삼향읍","남악신도시","몽탄면","청계면","현경면","망운면","해제면","운남면"],"knowsAbout":["수학","영어","국어","과학","사회","한국사","물리","화학","생명과학","지구과학","코딩","영어회화","논술","자기주도학습","제2외국어"]}]}</script>
+<meta property="og:url" content="https://muantutor.kr/teachers/english-conversation/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","name":"무안 화상과외","url":"https://muantutor.kr/","telephone":"+82-10-2224-4713","description":"전남 무안군 1:1 화상과외 전문. 선생님 500명 이상, 30분 무료수업.","address":{"@type":"PostalAddress","addressRegion":"전라남도","addressLocality":"무안군","addressCountry":"KR"},"areaServed":["무안군","무안읍","일로읍","오룡지구","삼향읍","남악신도시","몽탄면","청계면","현경면","망운면","해제면","운남면"],"knowsAbout":["수학","영어","국어","과학","사회","한국사","물리","화학","생명과학","지구과학","코딩","영어회화","논술","자기주도학습","제2외국어"]}]}</script>
 <style>
 :root{--ink:#0f172a;--sub:#475569;--mute:#64748b;--line:#e2e8f0;--bg:#f5f7fb;--card:#fff;--navy:#0b1d45;--navy2:#13306e;--pri:#2f5bea;--pri-d:#2148c9;--pri-soft:#edf2fe;--acc:#ffb547;--ok:#15803d;--err:#b91c1c;--r:18px;--sh:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);--sh-lg:0 20px 50px rgba(11,29,69,.18)}
 *{box-sizing:border-box}
@@ -193,6 +193,10 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri);box-sh
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
 .box h3{margin:0 0 10px;font-size:17px;letter-spacing:-.02em}.box p,.box li{color:var(--sub);font-size:15px}.box p{margin:0}.box ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.box.tip{display:flex;flex-direction:column}.box.tip p{line-height:1.65}
+.box.tip .ex{margin-top:auto;padding:12px 14px;border-radius:12px;background:var(--pri-soft);color:var(--ink);font-size:14px}
+.box.tip p+.ex{margin-top:14px}.box.tip .ex b{display:block;color:var(--pri-d);font-size:13px;margin-bottom:2px}
+.steps span{display:block;line-height:1.6}
 .box .k{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;border-radius:6px;padding:3px 9px;margin-bottom:12px}
 .info{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:15px;box-shadow:var(--sh)}
 .info th,.info td{padding:14px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -446,7 +450,7 @@ body.lock .teacher-match{visibility:hidden}
 
 <script>
 (() => {
-  // shortcut: 상담 접수·텔레그램 알림은 기존 Worker 를 같이 씀 (Worker ALLOWED_ORIGINS 에 leeyejunzero.github.io 있음), 전용 도메인을 붙이면 거기에도 추가
+  // shortcut: 상담 접수·텔레그램 알림은 기존 Worker 를 같이 씀 (Worker ALLOWED_ORIGINS 에 muantutor.kr 추가됨)
   const API = 'https://firstteacher-api.firstteacher-api.workers.dev';
   const SUBJECTS = [
     ['📖', '국어'], ['🔤', '영어'], ['📐', '수학'], ['🔬', '과학'], ['🗺️', '사회'], ['🏛️', '한국사'],
