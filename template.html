@@ -106,6 +106,22 @@ section{padding:88px 0}
 .faq summary::after{content:"";position:absolute;right:2px;top:50%;width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
 .faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .faq details p{margin:0 0 18px;color:var(--sub)}
+.faq .faq-hl{border:2px solid var(--pri);background:linear-gradient(135deg,#fff 0%,var(--pri-soft) 100%);box-shadow:var(--sh-lg)}
+.faq .faq-hl summary{font-size:1.1em;color:var(--navy)}
+.faq-rich{padding:0 0 20px}
+.faq-rich .faq-lead{color:var(--ink);font-size:1.05em;line-height:1.7}
+.faq-rich mark{background:linear-gradient(transparent 55%,var(--acc) 55%);color:inherit;padding:0 2px}
+.faq-feats{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.faq-feats li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center;transition:transform .2s,box-shadow .2s}
+.faq-feats li:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.faq-feats i{display:block;font-style:normal;font-size:28px;margin-bottom:6px}
+.faq-feats b{display:block;color:var(--pri-d);margin-bottom:4px}
+.faq-feats span{display:block;font-size:.88em;color:var(--sub);line-height:1.45}
+.faq-rich .faq-badge{display:inline-block;margin:0 0 14px;padding:6px 16px;border-radius:999px;background:var(--navy);color:#fff;font-size:.95em}
+.faq-rich .faq-badge b{color:var(--acc)}
+.faq-rich .faq-where{display:flex;gap:8px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:12px;background:#fff;border:1px dashed var(--pri);color:var(--sub)}
+.faq-where svg{flex:none;width:20px;height:20px;color:var(--pri);margin-top:2px}
+@media (max-width:720px){.faq-feats{grid-template-columns:repeat(2,1fr)}}
 .final{padding:0 0 96px}
 .final .wrap>div{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:28px;padding:56px 24px;text-align:center;box-shadow:var(--sh-lg)}
 .final h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 10px;letter-spacing:-.035em}

@@ -202,7 +202,7 @@ const hero = (h1, desc, top = '<span class="tag">전남 무안 · 남악 · 오�
 const crumb = (items) => `<nav class="crumbs" aria-label="현재 위치">${items.map(([t, h]) => (h ? `<a href="${h}">${t}</a>` : t)).join(' › ')}</nav>`;
 const sec = (cls, h2, lead, body, id = '') => `<section class="doc ${cls}"${id ? ` id="${id}"` : ''}><div class="wrap"><h2>${h2}</h2>${lead ? `<p class="lead">${lead}</p>` : ''}${body}</div></section>`;
 const final = (t = '30분 무료수업 받아보세요') => `<section class="final"><div class="wrap"><div><h2>${t}</h2><p>과목과 연락처만 남기시면 바로 연락드립니다</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button> <a class="btn btn-ghost" href="tel:01022244713"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>010-2224-4713</a></div></div></section>`;
-const faqHtml = (faq) => `<div class="faq" style="max-width:none">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
+const faqHtml = (faq) => `<div class="faq" style="max-width:none">${faq.map(([q, a, rich]) => (rich ? `<details class="faq-hl" open><summary>${q}</summary>${rich}</details>` : `<details><summary>${q}</summary><p>${a}</p></details>`)).join('')}</div>`;
 const subjLinks = (list, pre = '무안 ') => `<div class="subj-links">${list.map((s) => `<a href="${s.slug}/">${pre}${s.n}과외</a>`).join('')}</div>`;
 const schoolLinks = (list) => KIND_ORDER.map((k) => list.filter((s) => s.kind === k)).filter((g) => g.length).map((g) =>
   `<div class="group"><h3>${g[0].kind}</h3><div class="chips-list links">${g.map((s) => `<a href="school/${s.name}/">${s.short}</a>`).join('')}</div></div>`).join('');
@@ -219,10 +219,20 @@ const steps = `<section class="white"><div class="wrap"><div class="sec-head"><s
   <li><b>선생님 매칭</b><span>맞는 선생님을 추천해 드려요</span></li><li><b>화상 수업 시작</b><span>노트북·태블릿만 있으면 OK</span></li>
 </ol></div></section>`;
 const MAIN_FAQ = [
-  ['무안에서 화상과외는 어떻게 진행되나요?', '노트북·태블릿으로 선생님과 1:1 화상으로 수업합니다. 무안읍·남악신도시·오룡지구 등 무안군 어디서든 집에서 받을 수 있습니다.'],
+  ['무안에서 화상과외는 어떻게 진행되나요?', '노트북·태블릿으로 선생님과 1:1 화상으로 수업합니다. 녹화 강의가 아닌 실시간 1:1 소통이며, Q&A·오답노트 등 대면 수업 이상의 관리를 제공합니다. 수업 종료 후 녹화본도 제공합니다. 무안읍·남악신도시·오룡지구 등 무안군 어디서든 집에서 받을 수 있습니다.',
+    // 화면용 꾸민 답변 (검색엔진 JSON-LD 는 위 평문 사용)
+    `<div class="faq-rich"><p class="faq-lead">노트북·태블릿 하나로 <b>선생님과 1:1 실시간 화상 수업</b>을 합니다.<br>녹화 강의가 아니라, 얼굴 보고 묻고 답하는 <mark>진짜 1:1 수업</mark>입니다.</p>
+<ul class="faq-feats">
+<li><i aria-hidden="true">🎥</i><b>실시간 1:1 소통</b><span>선생님과 학생이 바로 묻고 답하며 진행</span></li>
+<li><i aria-hidden="true">💬</i><b>Q&amp;A 관리</b><span>수업 중·후 궁금한 건 그때그때 해결</span></li>
+<li><i aria-hidden="true">📝</i><b>오답노트</b><span>틀린 이유까지 정리해 같은 실수 방지</span></li>
+<li><i aria-hidden="true">⏯️</i><b>수업 녹화본 제공</b><span>수업 끝나도 다시 보며 복습</span></li>
+</ul>
+<p class="faq-badge">대면 수업 <b>그 이상</b>의 관리</p>
+<p class="faq-where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>무안읍 · 남악신도시 · 오룡지구</b> 등 무안군 어디서든, 집에서 바로 수업 받을 수 있습니다.</span></p></div>`],
   ['30분 무료수업은 어떻게 신청하나요?', '상담 신청에 과목과 연락처를 남기시거나 010-2224-4713으로 전화하시면 30분 무료수업 일정을 잡아드립니다.'],
   ['남악고·무안고·남악중·오룡중 내신 대비도 되나요?', '학교별 시험 범위와 교과서에 맞춰 내신 대비 수업을 진행합니다. 학교 페이지에서 급식표·학사일정도 확인할 수 있습니다.'],
-  ['과외비는 얼마인가요?', '학년·과목·주 수업 횟수에 따라 달라 상담 때 정확히 안내해 드립니다. 상담과 선생님 매칭은 무료입니다.']
+  ['과외비는 얼마인가요?', '중학생은 월 26만 원부터, 고등학생은 월 30만 원부터입니다. 정확한 금액은 학년·과목·주 수업 횟수에 따라 달라 상담 때 안내해 드립니다. 상담과 선생님 매칭은 무료입니다.']
 ];
 
 // ───── 메인 ─────
