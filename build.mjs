@@ -185,6 +185,18 @@ const why = `<section><div class="wrap"><div class="sec-head"><span class="eyebr
   <div class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>내신·수능 맞춤</h3><p>학교 시험 범위에 맞춘 내신 대비와 수능 대비를 함께 합니다.</p></div>
   <div class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><h3>수업 내용 공유</h3><p>수업 후 학습 내용을 학부모님께 알려드립니다.</p></div>
 </div></div></section>`;
+// 메인 '수업 커리큘럼 알아볼까요?' : 과목 버튼을 누르면 해당 과목 패널만 보임 (패널은 전부 HTML 에 있어 검색 노출됨)
+const curPicker = `<section class="white" id="curriculum"><div class="wrap"><div class="sec-head"><span class="eyebrow">CURRICULUM</span><h2>수업 커리큘럼 알아볼까요?</h2><p>과목을 고르면 학년별 수업 내용과 수업 흐름을 바로 보여드려요</p></div>
+<div class="cur-chips" role="tablist">${SUBJECTS.map((s) => `<button type="button" role="tab" aria-selected="false" data-cur="${s.slug}">${s.n}</button>`).join('')}</div>
+<p class="cur-hint" data-cur-hint>👆 궁금한 과목을 눌러 보세요</p>
+${SUBJECTS.map((s) => `<div class="cur-panel" data-panel="${s.slug}" role="tabpanel" hidden>
+<h3>${s.n}과외 커리큘럼</h3><p class="cur-about">${esc(s.about)}</p>
+<div class="cur-levels">${s.levels.map(([lv, t]) => `<div><b>${lv}</b><p>${esc(t)}</p></div>`).join('')}</div>
+<h4>1:1 수업 한 번의 흐름</h4><ol class="cur-flow">${GUIDE[s.slug].lesson.map(([t]) => `<li>${esc(t)}</li>`).join('')}</ol>
+${s.courses ? `<h4>고등 과목</h4><p class="cur-courses">${s.courses.map(esc).join(' · ')}</p>` : ''}
+<div class="cur-cta"><p>우리 아이에게 맞는 수업인지, <b>30분 무료수업</b>으로 먼저 확인해 보세요.</p><button class="btn btn-pri" type="button" data-subject="${s.n}">${s.n} 무료수업 상담 받아보세요 !</button><a class="cur-more" href="${s.slug}/">${s.n}과외 자세히 보기 →</a></div>
+</div>`).join('')}
+</div></section>`;
 const steps = `<section class="white"><div class="wrap"><div class="sec-head"><span class="eyebrow">PROCESS</span><h2>상담부터 첫 수업까지</h2><p>신청만 하시면 나머지는 저희가 진행합니다</p></div><ol class="steps">
   <li><b>상담 신청</b><span>과목과 연락처만 남겨주세요</span></li><li><b>30분 무료수업</b><span>선생님과 먼저 수업해 보세요</span></li>
   <li><b>선생님 매칭</b><span>맞는 선생님을 추천해 드려요</span></li><li><b>화상 수업 시작</b><span>노트북·태블릿만 있으면 OK</span></li>
@@ -239,7 +251,7 @@ page('', {
   DESC: '무안과외·남악과외·오룡과외 찾으세요? 전남 무안군 화상과외 전문, 선생님 500명 이상. 수학·영어·국어·과학·사회·물리·화학·코딩·영어회화 1:1 과외, 30분 무료수업. 무안 학교별 급식표·학사일정 안내. ☎ 010-2224-4713',
   KEYWORDS: ['무안과외', '남악과외', '오룡과외', '남악신도시 과외', '무안 화상과외', ...SUBJECTS.map((s) => `무안 ${s.n}과외`), ...REGIONS.map(([e]) => `무안 ${e} 과외`)].join(','),
   JSONLD: orgLd([faqLd(MAIN_FAQ)]),
-  MAIN: [hero('무안 과외 · 남악 과외<br><span>1:1 화상과외</span>', '선생님 500명 이상 중에서 우리 아이에게 맞는 선생님을 무료로 찾아드립니다.'), stats, why, steps,
+  MAIN: [hero('무안 과외 · 남악 과외<br><span>1:1 화상과외</span>', '선생님 500명 이상 중에서 우리 아이에게 맞는 선생님을 무료로 찾아드립니다.'), stats, why, curPicker, steps,
     sec('', '무안·남악 과목별 과외', '과목을 누르면 학년별 수업 내용, 교육과정, 공부법을 볼 수 있습니다', subjLinks(SUBJECTS), 'subjects'),
     sec('white', '무안 학교별 과외 · 급식표 · 학사일정', '학교를 누르면 학교 소개와 이번 주 급식표, 이번 달 학사일정을 볼 수 있습니다', schoolLinks(SCHOOLS), 'schools'),
     sec('', '무안군 지역별 과외', '3읍 6면 어디서든 화상으로 같은 수업을 받을 수 있습니다', areaCards(), 'areas'),

@@ -223,6 +223,28 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri);box-sh
 .area-card h3{margin:0 0 8px;font-size:17px;color:var(--navy);display:flex;justify-content:space-between}.area-card h3::after{content:"→";color:var(--pri)}
 .area-card p{margin:0;color:var(--mute);font-size:14px;line-height:1.6}
 .subj-links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cur-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:18px}
+.cur-chips button{font:inherit;font-weight:700;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.15s}
+.cur-chips button:hover{border-color:var(--pri);color:var(--pri)}
+.cur-chips button[aria-selected="true"]{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(47,91,234,.25)}
+.cur-hint{text-align:center;color:var(--mute);margin:0}
+.cur-panel{max-width:900px;margin:0 auto;background:linear-gradient(135deg,#fff 0%,var(--pri-soft) 100%);border:2px solid var(--pri);border-radius:var(--r);padding:28px;box-shadow:var(--sh-lg);animation:curIn .25s ease}
+@keyframes curIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cur-panel h3{margin:0 0 8px;font-size:22px;color:var(--navy)}
+.cur-panel h4{margin:22px 0 10px;font-size:16px;color:var(--navy)}
+.cur-about{margin:0;color:var(--sub);line-height:1.7}
+.cur-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:18px}
+.cur-levels div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.cur-levels b{display:inline-block;background:var(--navy);color:#fff;font-size:13px;border-radius:6px;padding:2px 10px;margin-bottom:8px}
+.cur-levels p{margin:0;color:var(--sub);font-size:15px;line-height:1.6}
+.cur-flow{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:f}
+.cur-flow li{counter-increment:f;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
+.cur-flow li::before{content:counter(f) ". ";color:var(--pri)}
+.cur-courses{margin:0;color:var(--sub)}
+.cur-cta{margin-top:24px;padding:20px;border-radius:14px;background:var(--navy);color:#fff;text-align:center}
+.cur-cta p{margin:0 0 12px;color:#e2e8f0}.cur-cta b{color:var(--acc)}
+.cur-cta .btn{font-size:17px}
+.cur-more{display:block;margin-top:10px;color:#cbd5e1;font-size:14px}
 .subj-links a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;font-weight:700;box-shadow:var(--sh);transition:.15s}
 .subj-links a:hover{border-color:var(--pri);color:var(--pri)}.subj-links a::after{content:"→";color:var(--pri)}
 
@@ -479,6 +501,12 @@ body.lock .teacher-match{visibility:hidden}
   ];
   const tiles = SUBJECTS.map(([i, n]) => `<button type="button" class="subj" data-subject="${n}"><i aria-hidden="true">${i}</i><span>${n}<wbr>과외</span></button>`).join('');
   document.querySelectorAll('[data-tiles]').forEach((el) => { el.innerHTML = tiles; });
+  // 메인 커리큘럼: 과목 버튼 → 해당 패널만 표시
+  document.querySelectorAll('[data-cur]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-cur]').forEach((x) => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.cur; });
+    document.querySelector('[data-cur-hint]').hidden = true;
+  }));
 
   const dlg = document.getElementById('lead');
   const form = document.getElementById('form');
