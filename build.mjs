@@ -187,15 +187,15 @@ const why = `<section><div class="wrap"><div class="sec-head"><span class="eyebr
 </div></div></section>`;
 // 메인 '수업 커리큘럼 알아볼까요?' : 과목 버튼을 누르면 해당 과목 패널만 보임 (패널은 전부 HTML 에 있어 검색 노출됨)
 const curPicker = `<section class="white" id="curriculum"><div class="wrap"><div class="sec-head"><span class="eyebrow">CURRICULUM</span><h2>수업 커리큘럼 알아볼까요?</h2><p>과목을 고르면 학년별 수업 내용과 수업 흐름을 바로 보여드려요</p></div>
-<div class="cur-chips" role="tablist">${SUBJECTS.map((s) => `<button type="button" role="tab" aria-selected="false" data-cur="${s.slug}">${s.n}</button>`).join('')}</div>
-<p class="cur-hint" data-cur-hint>👆 궁금한 과목을 눌러 보세요</p>
+<div class="cur-box"><div class="cur-side"><p class="cur-side-t">과목 선택</p><div class="cur-chips" role="tablist">${SUBJECTS.map((s) => `<button type="button" role="tab" aria-selected="false" data-cur="${s.slug}">${s.n}</button>`).join('')}</div></div>
+<div class="cur-view"><div class="cur-hint" data-cur-hint><span aria-hidden="true">📚</span><b>어떤 과목이 궁금하세요?</b><p>과목 버튼을 누르면 학년별 수업 내용과<br>1:1 수업 흐름을 여기서 보여드려요.</p></div>
 ${SUBJECTS.map((s) => `<div class="cur-panel" data-panel="${s.slug}" role="tabpanel" hidden>
 <h3>${s.n}과외 커리큘럼</h3><p class="cur-about">${esc(s.about)}</p>
 <div class="cur-levels">${s.levels.map(([lv, t]) => `<div><b>${lv}</b><p>${esc(t)}</p></div>`).join('')}</div>
 <h4>1:1 수업 한 번의 흐름</h4><ol class="cur-flow">${GUIDE[s.slug].lesson.map(([t]) => `<li>${esc(t)}</li>`).join('')}</ol>
 ${s.courses ? `<h4>고등 과목</h4><p class="cur-courses">${s.courses.map(esc).join(' · ')}</p>` : ''}
 <div class="cur-cta"><p>우리 아이에게 맞는 수업인지, <b>30분 무료수업</b>으로 먼저 확인해 보세요.</p><button class="btn btn-pri" type="button" data-subject="${s.n}">${s.n} 무료수업 상담 받아보세요 !</button><a class="cur-more" href="${s.slug}/">${s.n}과외 자세히 보기 →</a></div>
-</div>`).join('')}
+</div>`).join('')}</div></div>
 </div></section>`;
 const steps = `<section class="white"><div class="wrap"><div class="sec-head"><span class="eyebrow">PROCESS</span><h2>상담부터 첫 수업까지</h2><p>신청만 하시면 나머지는 저희가 진행합니다</p></div><ol class="steps">
   <li><b>상담 신청</b><span>과목과 연락처만 남겨주세요</span></li><li><b>30분 무료수업</b><span>선생님과 먼저 수업해 보세요</span></li>

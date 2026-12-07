@@ -224,12 +224,19 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri);box-sh
 .area-card h3{margin:0 0 8px;font-size:17px;color:var(--navy);display:flex;justify-content:space-between}.area-card h3::after{content:"→";color:var(--pri)}
 .area-card p{margin:0;color:var(--mute);font-size:14px;line-height:1.6}
 .subj-links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.cur-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:18px}
-.cur-chips button{font:inherit;font-weight:700;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.15s}
-.cur-chips button:hover{border-color:var(--pri);color:var(--pri)}
-.cur-chips button[aria-selected="true"]{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(47,91,234,.25)}
-.cur-hint{text-align:center;color:var(--mute);margin:0}
-.cur-panel{max-width:900px;margin:0 auto;background:linear-gradient(135deg,#fff 0%,var(--pri-soft) 100%);border:2px solid var(--pri);border-radius:var(--r);padding:28px;box-shadow:var(--sh-lg);animation:curIn .25s ease}
+.cur-box{display:grid;grid-template-columns:280px 1fr;max-width:1080px;margin:0 auto;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:var(--sh-lg)}
+.cur-side{background:var(--navy);padding:24px 18px}
+.cur-side-t{margin:0 0 12px;color:#cbd5e1;font-size:13px;font-weight:800;letter-spacing:.06em}
+.cur-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cur-chips button{font:inherit;font-weight:700;font-size:15px;padding:11px 6px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:.15s}
+.cur-chips button:hover{background:rgba(255,255,255,.14)}
+.cur-chips button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--navy);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.cur-view{padding:28px;background:linear-gradient(135deg,#fff 0%,var(--pri-soft) 100%);min-height:420px}
+.cur-hint{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--sub)}
+.cur-hint[hidden]{display:none}
+.cur-hint span{font-size:44px;margin-bottom:10px}.cur-hint b{font-size:20px;color:var(--navy);margin-bottom:6px}.cur-hint p{margin:0;line-height:1.7}
+.cur-panel{animation:curIn .25s ease}
+@media (max-width:820px){.cur-box{grid-template-columns:1fr}.cur-chips{grid-template-columns:repeat(3,1fr)}.cur-view{min-height:0;padding:22px 18px}.cur-hint{padding:24px 0}}
 @keyframes curIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .cur-panel h3{margin:0 0 8px;font-size:22px;color:var(--navy)}
 .cur-panel h4{margin:22px 0 10px;font-size:16px;color:var(--navy)}
@@ -495,11 +502,12 @@ body.lock .teacher-match{visibility:hidden}
   ];
   const tiles = SUBJECTS.map(([i, n]) => `<button type="button" class="subj" data-subject="${n}"><i aria-hidden="true">${i}</i><span>${n}<wbr>과외</span></button>`).join('');
   document.querySelectorAll('[data-tiles]').forEach((el) => { el.innerHTML = tiles; });
-  // 메인 커리큘럼: 과목 버튼 → 해당 패널만 표시
+  // 메인 커리큘럼: 과목 버튼 → 해당 패널만 표시, 선택된 버튼을 다시 누르면 닫힘
   document.querySelectorAll('[data-cur]').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('[data-cur]').forEach((x) => x.setAttribute('aria-selected', x === b));
-    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.cur; });
-    document.querySelector('[data-cur-hint]').hidden = true;
+    const cur = b.getAttribute('aria-selected') === 'true' ? '' : b.dataset.cur;
+    document.querySelectorAll('[data-cur]').forEach((x) => x.setAttribute('aria-selected', x.dataset.cur === cur));
+    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== cur; });
+    document.querySelector('[data-cur-hint]').hidden = !!cur;
   }));
 
   const dlg = document.getElementById('lead');
