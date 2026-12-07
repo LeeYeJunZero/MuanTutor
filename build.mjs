@@ -185,10 +185,23 @@ const why = `<section><div class="wrap"><div class="sec-head"><span class="eyebr
   <div class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>내신·수능 맞춤</h3><p>학교 시험 범위에 맞춘 내신 대비와 수능 대비를 함께 합니다.</p></div>
   <div class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><h3>수업 내용 공유</h3><p>수업 후 학습 내용을 학부모님께 알려드립니다.</p></div>
 </div></div></section>`;
+// 과목 아이콘 (template.html 상담 타일과 같은 그림)
+const CUR_ICON = { 국어: '📖', 영어: '🔤', 수학: '📐', 과학: '🔬', 사회: '🗺️', 한국사: '🏛️', 물리: '⚛️', 화학: '🧪', 생명과학: '🧬', 지구과학: '🌏', 코딩: '💻', 영어회화: '💬', 논술: '✍️', 자기주도학습: '🧭', 제2외국어: '🈶' };
+assert.ok(SUBJECTS.every((s) => CUR_ICON[s.n]), '과목 아이콘 누락');
 // 메인 '수업 커리큘럼 알아볼까요?' : 과목 버튼을 누르면 해당 과목 패널만 보임 (패널은 전부 HTML 에 있어 검색 노출됨)
 const curPicker = `<section class="white" id="curriculum"><div class="wrap"><div class="sec-head"><span class="eyebrow">CURRICULUM</span><h2>수업 커리큘럼 알아볼까요?</h2><p>과목을 고르면 학년별 수업 내용과 수업 흐름을 바로 보여드려요</p></div>
-<div class="cur-box"><div class="cur-side"><p class="cur-side-t">과목 선택</p><div class="cur-chips" role="tablist">${SUBJECTS.map((s) => `<button type="button" role="tab" aria-selected="false" data-cur="${s.slug}">${s.n}</button>`).join('')}</div></div>
-<div class="cur-view"><div class="cur-hint" data-cur-hint><span aria-hidden="true">📚</span><b>어떤 과목이 궁금하세요?</b><p>과목 버튼을 누르면 학년별 수업 내용과<br>1:1 수업 흐름을 여기서 보여드려요.</p></div>
+<div class="cur-box"><div class="cur-side"><p class="cur-side-t">과목 선택</p><div class="cur-chips" role="tablist">${SUBJECTS.map((s) => `<button type="button" role="tab" aria-selected="false" data-cur="${s.slug}"><i aria-hidden="true">${CUR_ICON[s.n]}</i>${s.n}</button>`).join('')}</div></div>
+<div class="cur-view"><div class="cur-hint" data-cur-hint>
+<p class="cur-hint-k">과목을 고르면 이런 내용을 바로 보여드려요</p>
+<div class="cur-prev">
+<div><i aria-hidden="true">🎯</i><b>학년별 수업 내용</b><span>초·중·고 단계마다 무엇을 배우고 어떻게 잡아주는지</span></div>
+<div><i aria-hidden="true">🔁</i><b>1:1 수업 흐름</b><span>복습 → 개념 → 문제 → 오답 정리, 한 번의 수업 순서</span></div>
+<div><i aria-hidden="true">📘</i><b>고등 선택과목</b><span>2022 개정 교육과정·2028 수능 기준 과목 안내</span></div>
+<div><i aria-hidden="true">🎁</i><b>30분 무료수업</b><span>보고 마음에 들면 바로 무료수업 상담 신청</span></div>
+</div>
+<div class="cur-pop"><b>🔥 많이 찾는 과목</b>${['math', 'english', 'korean', 'science', 'coding'].map((k) => { const s = SUBJECTS.find((x) => x.slug === k); return `<button type="button" data-cur-go="${k}">${CUR_ICON[s.n]} ${s.n}</button>`; }).join('')}</div>
+<div class="cur-ask"><p><b>어떤 과목부터 할지 고민되세요?</b> 상담에서 아이 상황에 맞춰 함께 정해 드려요.</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button></div>
+</div>
 ${SUBJECTS.map((s) => `<div class="cur-panel" data-panel="${s.slug}" role="tabpanel" hidden>
 <h3>${s.n}과외 커리큘럼</h3><p class="cur-about">${esc(s.about)}</p>
 <div class="cur-levels">${s.levels.map(([lv, t]) => `<div><b>${lv}</b><p>${esc(t)}</p></div>`).join('')}</div>
