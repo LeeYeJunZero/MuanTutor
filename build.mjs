@@ -132,12 +132,12 @@ const fmtDate = (d) => (d && d.length === 8 ? `${+d.slice(0, 4)}년 ${+d.slice(4
 const tpl = fs.readFileSync('template.html', 'utf8');
 const areaOptions = REGIONS.flatMap(([e, , ex]) => [e, ...ex]).map((a) => `<option>${a}</option>`).join('');
 const pages = [];
-const foot = `<div class="cols"><div><a class="logo" href="./"><span>무안 <b>화상과외</b></span></a><a class="tel" href="tel:01022244713">010-2224-4713</a><p style="margin:0">전남 무안군 1:1 화상과외 · 상담 접수 후 순차 연락</p></div>
+const foot = `<div class="cols"><div><a class="logo" href="./"><span>무안 <b>화상과외</b></span></a><p style="margin:0">전남 무안군 1:1 화상과외 · 상담 접수 후 순차 연락</p></div>
 <div><h4>과목별 과외</h4><ul>${SUBJECTS.map((s) => `<li><a href="${s.slug}/">${s.n}과외</a></li>`).join('')}</ul></div>
 <div><h4>지역별 과외</h4><ul>${REGIONS.map(([e]) => `<li><a href="area/${e}/">${e}</a></li>`).join('')}</ul></div></div>
 <p class="copy">© ${new Date().getFullYear()} 무안 화상과외 · 학교 정보 출처: 교육부 나이스(NEIS) 교육정보 개방 포털</p>`;
 const orgLd = (extra = []) => JSON.stringify({ '@context': 'https://schema.org', '@graph': [{
-  '@type': 'EducationalOrganization', name: '무안 화상과외', url: SITE, telephone: '+82-10-2224-4713',
+  '@type': 'EducationalOrganization', name: '무안 화상과외', url: SITE,
   description: '전남 무안군 1:1 화상과외 전문. 선생님 500명 이상, 30분 무료수업.',
   address: { '@type': 'PostalAddress', addressRegion: '전라남도', addressLocality: '무안군', addressCountry: 'KR' },
   areaServed: ['무안군', ...REGIONS.flatMap(([e, , ex]) => [e, ...ex])], knowsAbout: SUBJECTS.map((s) => s.n)
@@ -166,13 +166,13 @@ const hero = (h1, desc, top = '<span class="tag">전남 무안 · 남악 · 오�
     <h1 id="heroTitle">${h1}</h1>
     <p class="desc">${desc}</p>
     <ul class="facts"><li>검증된 선생님 500명 이상</li><li>통학 시간 없이 집에서 1:1 수업</li><li>30분 무료수업 · 상담·매칭 무료</li></ul>
-    <div class="hero-cta"><button class="btn btn-pri" type="button" data-open>30분 무료수업 신청</button><a class="btn btn-ghost" href="tel:01022244713"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>010-2224-4713</a></div>
+    <div class="hero-cta"><button class="btn btn-pri" type="button" data-open>30분 무료수업 신청</button></div>
   </div>
   <div class="picker"><h2>어떤 도움이 필요하세요?</h2><p>과목만 고르시면 맞는 선생님을 찾아 연락드립니다</p><div class="subjects" data-tiles></div></div>
 </div></section>`;
 const crumb = (items) => `<nav class="crumbs" aria-label="현재 위치">${items.map(([t, h]) => (h ? `<a href="${h}">${t}</a>` : t)).join(' › ')}</nav>`;
 const sec = (cls, h2, lead, body, id = '') => `<section class="doc ${cls}"${id ? ` id="${id}"` : ''}><div class="wrap"><h2>${h2}</h2>${lead ? `<p class="lead">${lead}</p>` : ''}${body}</div></section>`;
-const final = (t = '30분 무료수업 받아보세요') => `<section class="final"><div class="wrap"><div><h2>${t}</h2><p>과목과 연락처만 남기시면 바로 연락드립니다</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button> <a class="btn btn-ghost" href="tel:01022244713"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>010-2224-4713</a></div></div></section>`;
+const final = (t = '30분 무료수업 받아보세요') => `<section class="final"><div class="wrap"><div><h2>${t}</h2><p>과목과 연락처만 남기시면 바로 연락드립니다</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button> </div></div></section>`;
 const faqHtml = (faq) => `<div class="faq" style="max-width:none">${faq.map(([q, a, rich]) => (rich ? `<details class="faq-hl"><summary>${q}</summary>${rich}</details>` : `<details><summary>${q}</summary><p>${a}</p></details>`)).join('')}</div>`;
 const subjLinks = (list, pre = '무안 ') => `<div class="subj-links">${list.map((s) => `<a href="${s.slug}/">${pre}${s.n}과외</a>`).join('')}</div>`;
 const schoolLinks = (list) => KIND_ORDER.map((k) => list.filter((s) => s.kind === k)).filter((g) => g.length).map((g) =>
@@ -226,7 +226,7 @@ const MAIN_FAQ = [
 </ul>
 <p class="faq-badge">대면 수업 <b>그 이상</b>의 관리</p>
 <p class="faq-where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>무안읍 · 남악신도시 · 오룡지구</b> 등 무안군 어디서든, 집에서 바로 수업 받을 수 있습니다.</span></p></div>`],
-  ['30분 무료수업은 어떻게 신청하나요?', '상담 신청에 과목과 연락처를 남기시거나 010-2224-4713으로 전화하시면 30분 무료수업 일정을 잡아드립니다. 30분 무료수업은 아이의 학습 상황과 진도를 파악하고 눈높이를 알아가는 시간입니다. 무료라고 대충 하지 않고, 정규 수업과 똑같이 진심을 다해 수업합니다.',
+  ['30분 무료수업은 어떻게 신청하나요?', '이 사이트는 목업 및 개인 포트폴리오로, 실제 신청과 상담은 받지 않습니다. 30분 무료수업은 아이의 학습 상황과 진도를 파악하고 눈높이를 알아가는 시간입니다. 무료라고 대충 하지 않고, 정규 수업과 똑같이 진심을 다해 수업합니다.',
     `<div class="faq-rich"><p class="faq-lead">과목과 연락처만 남기시면 끝! <mark>30분 무료수업</mark>으로 선생님과 먼저 수업해 보고 결정하세요.</p>
 <ul class="faq-feats">
 <li><i aria-hidden="true">📩</i><b>1. 상담 신청</b><span>과목·연락처만 남기기</span></li>
@@ -238,7 +238,7 @@ const MAIN_FAQ = [
 <p>🔍 아이의 <b>현재 학습 상황과 진도</b>를 꼼꼼히 파악하고,<br>👀 아이에게 맞는 <b>눈높이</b>를 알아가는 첫 단계입니다.</p>
 <p class="faq-promise-big">“무료라고 대충 하지 않습니다.<br><mark>정규 수업과 똑같이, 진심을 다합니다.</mark>”</p></blockquote>
 <p class="faq-badge">신청비·체험비 <b>0원</b></p>
-<div class="faq-cta"><button class="btn btn-pri" type="button" data-open>무료수업 신청하기</button><a class="btn btn-ghost" href="tel:01022244713">☎ 010-2224-4713</a></div></div>`],
+<div class="faq-cta"><button class="btn btn-pri" type="button" data-open>무료수업 신청하기</button></div></div>`],
   ['남악고·무안고·남악중·오룡중 내신 대비도 되나요?', '학교별 시험 범위와 교과서에 맞춰 내신 대비 수업을 진행합니다. 학교 페이지에서 급식표·학사일정도 확인할 수 있습니다.',
     `<div class="faq-rich"><p class="faq-lead">네! <b>우리 학교 시험 범위·교과서</b>에 딱 맞춘 <mark>학교별 내신 대비</mark>를 합니다.</p>
 <ul class="faq-feats">
@@ -261,7 +261,7 @@ const MAIN_FAQ = [
 // ───── 메인 ─────
 page('', {
   TITLE: '무안 과외 · 남악 과외 · 오룡 과외 | 무안 화상과외 전문, 30분 무료수업',
-  DESC: '무안과외·남악과외·오룡과외 찾으세요? 전남 무안군 화상과외 전문, 선생님 500명 이상. 수학·영어·국어·과학·사회·물리·화학·코딩·영어회화 1:1 과외, 30분 무료수업. 무안 학교별 급식표·학사일정 안내. ☎ 010-2224-4713',
+  DESC: '무안과외·남악과외·오룡과외 찾으세요? 전남 무안군 화상과외 전문, 선생님 500명 이상. 수학·영어·국어·과학·사회·물리·화학·코딩·영어회화 1:1 과외, 30분 무료수업. 무안 학교별 급식표·학사일정 안내.',
   KEYWORDS: ['무안과외', '남악과외', '오룡과외', '남악신도시 과외', '무안 화상과외', ...SUBJECTS.map((s) => `무안 ${s.n}과외`), ...REGIONS.map(([e]) => `무안 ${e} 과외`)].join(','),
   JSONLD: orgLd([faqLd(MAIN_FAQ)]),
   MAIN: [hero('무안 과외 · 남악 과외<br><span>1:1 화상과외</span>', '선생님 500명 이상 중에서 우리 아이에게 맞는 선생님을 무료로 찾아드립니다.'), stats, why, curPicker, steps,
@@ -320,7 +320,7 @@ for (const s of SUBJECTS) {
   page(`${s.slug}/`, {
     PRESET: s.n,
     TITLE: `무안 ${s.n}과외 · 남악 ${s.n}과외 | 1:1 화상 ${s.n} 과외, 30분 무료수업`,
-    DESC: `무안${s.n}과외·남악${s.n}과외. ${s.about.split('. ')[0]}. 학년별 수업·교육과정·공부법 안내, 무안군 전 지역 1:1 화상 수업, 30분 무료수업 ☎ 010-2224-4713`,
+    DESC: `무안${s.n}과외·남악${s.n}과외. ${s.about.split('. ')[0]}. 학년별 수업·교육과정·공부법 안내, 무안군 전 지역 1:1 화상 수업, 30분 무료수업`,
     KEYWORDS: [`무안 ${s.n}과외`, `남악 ${s.n}과외`, `오룡 ${s.n}과외`, `무안 ${s.n} 화상과외`, ...REGIONS.map(([e]) => `무안 ${e} ${s.n}과외`), ...lvSchools.slice(0, 12).map((x) => `${x.short} ${s.n}과외`)].join(','),
     JSONLD: orgLd([faqLd(s.faq)]),
     MAIN: [hero(`무안 ${s.n}과외 · 남악 ${s.n}과외<br><span>1:1 화상 ${s.n} 과외</span>`, s.about, crumb([['무안 화상과외', './'], [`${s.n}과외`]])),
@@ -342,7 +342,7 @@ for (const [e, ri, ex, note] of REGIONS) {
   const local = SCHOOLS.filter((s) => s.eup === e);
   page(`area/${e}/`, {
     TITLE: `무안 ${e} 과외 | ${[...ex, ...ri.slice(0, 3)].join('·')} 1:1 화상과외, 30분 무료수업`,
-    DESC: `전남 무안군 ${e}(${[...ex, ...ri].join('·')}) 과외. ${local.length ? local.map((s) => s.short).join('·') + ' 내신 대비, ' : ''}수학·영어·국어·과학 등 1:1 화상과외, 30분 무료수업 ☎ 010-2224-4713`,
+    DESC: `전남 무안군 ${e}(${[...ex, ...ri].join('·')}) 과외. ${local.length ? local.map((s) => s.short).join('·') + ' 내신 대비, ' : ''}수학·영어·국어·과학 등 1:1 화상과외, 30분 무료수업`,
     KEYWORDS: [`무안 ${e} 과외`, `${e} 과외`, ...ex.map((x) => `${x} 과외`), ...SUBJECTS.map((s) => `${e} ${s.n}과외`), ...ri.map((r) => `${e} ${r} 과외`)].join(','),
     MAIN: [hero(`무안 ${e} 과외<br><span>1:1 화상과외</span>`, `${e} 어디서든 집에서 받는 1:1 화상과외. 선생님 500명 이상 중 맞는 선생님을 무료로 찾아드립니다.`, crumb([['무안 화상과외', './'], [e]])),
       sec('', `${e}은 어떤 곳인가요?`, '', `<p>${note} ${e}은 ${ri.join(', ')} 등 ${ri.length}개 법정리로 이루어져 있습니다${ex.length ? ` (${ex.join('·')} 포함)` : ''}.</p><p>화상 수업이라 ${e} 어느 마을에 살아도 남악·목포 학원까지 오가지 않고 집에서 같은 수업을 받을 수 있습니다.</p>`),
@@ -367,7 +367,7 @@ for (const s of SCHOOLS) {
   page(`school/${s.name}/`, {
     SCHOOL: s.name,
     TITLE: `${s.name} 과외 · 급식표 · 학사일정 | ${s.short} 내신 1:1 화상과외`,
-    DESC: `${s.name}(무안군 ${s.eup}) 학교 정보, 이번 주 급식표, 이번 달 학사일정. ${fmtDate(s.fondYmd)} 개교 ${s.found} ${s.kind}. ${s.short} 수학·영어·국어 등 내신 1:1 화상과외, 30분 무료수업 ☎ 010-2224-4713`,
+    DESC: `${s.name}(무안군 ${s.eup}) 학교 정보, 이번 주 급식표, 이번 달 학사일정. ${fmtDate(s.fondYmd)} 개교 ${s.found} ${s.kind}. ${s.short} 수학·영어·국어 등 내신 1:1 화상과외, 30분 무료수업`,
     KEYWORDS: [`${s.name} 과외`, `${s.short} 과외`, `${s.short} 급식`, `${s.name} 급식표`, `${s.short} 학사일정`, `${s.short} 내신`, ...subj.slice(0, 8).map((x) => `${s.short} ${x.n}과외`)].join(','),
     JSONLD: orgLd([{ '@type': { 고: 'HighSchool', 중: 'MiddleSchool', 초: 'ElementarySchool' }[s.lv], name: s.name, alternateName: s.eng,
       foundingDate: `${s.fondYmd.slice(0, 4)}-${s.fondYmd.slice(4, 6)}-${s.fondYmd.slice(6)}`, telephone: s.tel, faxNumber: s.fax, ...(s.home ? { sameAs: s.home } : {}),
